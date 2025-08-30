@@ -1,0 +1,19 @@
+local skyboxID = 8408806737
+
+local function applySkybox(id)
+	local lighting = game:GetService("Lighting")
+	local sky = lighting:FindFirstChildOfClass("Sky")
+	if not sky then
+		sky = Instance.new("Sky", lighting)
+	end
+	local texture = "http://www.roblox.com/asset/?id=" .. id
+	sky.SkyboxBk = texture
+	sky.SkyboxDn = texture
+	sky.SkyboxFt = texture
+	sky.SkyboxLf = texture
+	sky.SkyboxRt = texture
+	sky.SkyboxUp = texture
+	lighting.TimeOfDay = "12:00:00"
+end
+
+applySkybox(skyboxID)
